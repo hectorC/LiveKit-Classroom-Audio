@@ -56,10 +56,69 @@
       </div>
       <p class="footer-note">LiveKit stream • Stereo opus • LAN only</p>
     </section>
+
+    <section class="panel classroom-join" aria-label="Classroom QR codes">
+      <p>Scan the Wi-Fi code first. Once connected, scan the student audio code.</p>
+      <div class="classroom-join__codes">
+        <section class="join-code" aria-labelledby="wifi-join-title">
+          <h2 id="wifi-join-title">Join classroom Wi-Fi</h2>
+          <div class="join-code__preview">
+            <img id="wifi-join-code" alt="Scan to join the classroom Wi-Fi network" hidden />
+            <p id="wifi-join-status" role="status">Enter the Wi-Fi details below.</p>
+          </div>
+          <fieldset id="wifi-join-settings" class="join-code__settings" aria-labelledby="wifi-join-title" disabled>
+            <div class="join-code__field">
+              <label for="wifi-join-ssid">Network name (SSID)</label>
+              <input id="wifi-join-ssid" type="text" maxlength="32" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="join-code__field">
+              <label for="wifi-join-password">Wi-Fi password</label>
+              <div class="join-code__password-row">
+                <input id="wifi-join-password" type="password" maxlength="64" autocomplete="off"
+                  autocapitalize="none" autocorrect="off" spellcheck="false" />
+                <button id="wifi-join-password-toggle" class="join-code__password-toggle" type="button"
+                  aria-controls="wifi-join-password" aria-label="Show Wi-Fi password">Show</button>
+              </div>
+            </div>
+            <div class="join-code__field">
+              <label for="wifi-join-security">Wi-Fi security</label>
+              <select id="wifi-join-security">
+                <option value="WPA">WPA/WPA2 Personal (including mixed WPA2/WPA3)</option>
+                <option value="SAE">WPA3 Personal only</option>
+                <option value="nopass">Open network</option>
+              </select>
+            </div>
+            <label class="join-code__option"><input id="wifi-join-hidden" type="checkbox" /> Hidden network</label>
+            <p id="wifi-join-save-status" class="join-code__save-status" role="status">Loading saved Wi-Fi settings…</p>
+          </fieldset>
+        </section>
+
+        <section class="join-code" aria-labelledby="student-join-title">
+          <h2 id="student-join-title">Open student audio</h2>
+          <div class="join-code__preview">
+            <img id="student-join-code" alt="Scan to open the student listening page" hidden />
+            <p>Set the classroom server address below.</p>
+          </div>
+          <div class="join-code__settings">
+            <a id="student-join-link" hidden></a>
+            <div class="join-code__field">
+              <label for="student-join-ip">Classroom server IPv4 address</label>
+              <input id="student-join-ip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                list="student-join-addresses" placeholder="192.168.0.1" aria-describedby="student-join-status" disabled />
+              <datalist id="student-join-addresses"></datalist>
+              <p id="student-join-status" role="status">Loading student join address…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <!-- LiveKit JS SDK (served locally for offline LAN use) -->
   <script src="/livekit-client.umd.min.js"></script>
+  <script src="/student-join.js" defer></script>
+  <script src="/vendor/qrcode-generator-2.0.4.js" defer></script>
+  <script src="/wifi-join.js" defer></script>
 
   <script>
     const statusEl = document.getElementById('status');

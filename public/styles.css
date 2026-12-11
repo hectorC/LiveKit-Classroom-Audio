@@ -188,7 +188,8 @@ label {
 
 select,
 button,
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -246,6 +247,108 @@ button:disabled {
   border-radius: 40px 10px 40px 10px;
 }
 
+.classroom-join {
+  gap: 1.4rem;
+}
+
+.classroom-join__codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(4rem, 10vw, 8rem);
+}
+
+.join-code {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+.classroom-join h2,
+.classroom-join p {
+  margin: 0;
+}
+
+.classroom-join p {
+  color: var(--muted);
+}
+
+.join-code__preview {
+  display: grid;
+  place-items: center;
+  width: min(100%, 18rem);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.join-code__preview img {
+  width: 100%;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+.join-code__preview p {
+  padding: 1rem;
+  text-align: center;
+}
+
+.join-code__preview img:not([hidden]) + p {
+  display: none;
+}
+
+.join-code a {
+  color: var(--accent-3);
+  overflow-wrap: anywhere;
+}
+
+.join-code__settings,
+.join-code__field {
+  display: grid;
+  gap: 0.85rem;
+}
+
+fieldset.join-code__settings {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.join-code__field {
+  gap: 0.5rem;
+}
+
+.join-code__password-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.join-code__password-toggle {
+  width: auto;
+  min-width: 4.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.join-code__field p,
+.join-code__save-status {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+
+.join-code__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .timeline {
   display: flex;
   flex-direction: column;
@@ -296,6 +399,13 @@ button:disabled {
 
   .shell {
     gap: 2rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .classroom-join__codes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
   }
 }
 

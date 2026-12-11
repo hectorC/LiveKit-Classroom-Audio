@@ -10,3 +10,7 @@ coverage/
 .vscode/
 *.log
 livekit-server.exe
+/student-join-ip.txt
+/student-join-ip.txt.tmp
+/wifi-join-settings.json
+/wifi-join-settings.json.tmp
